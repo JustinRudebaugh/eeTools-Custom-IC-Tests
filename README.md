@@ -5,9 +5,9 @@ Additional device entries for the `LG.DAT` logic test library used by
 (TopMax, TopMax II, ChipMax, ChipMax2, UniMax, ProMax).
 
 Max Loader ships with a library of TTL and CMOS logic test vectors, but its
-coverage of older bipolar memory and static RAM is thin. This repository adds
-entries for several devices commonly found in arcade, pinball, and vintage
-computer hardware.
+coverage of older bipolar memory, static RAM, and bus interface devices is thin.
+This repository adds entries for parts commonly found in arcade, pinball, and
+vintage computer hardware.
 
 ---
 
@@ -35,7 +35,22 @@ position corresponds to physical pin number**, counting from pin 1.
 | `V`       | Vcc |
 
 Lines use CRLF endings. A vector must contain exactly as many characters as the
-pin count declared in its header.
+pin count declared in its header. Note that `G` and `V` are not always on the
+last two pins: the 1489 places ground on pin 7, and parts such as the 7473 place
+Vcc mid-package.
+
+---
+
+## Files
+
+| File | Type | Size | Contents |
+| ---- | ---- | ---: | -------- |
+| `LG.DAT.RAM` | Complete library | 54 KB | Static and bipolar RAM tests for the 82S09, 6116, and 93422 |
+| `LG.DAT.KLOV` | Add-on set | 23 KB | 16 memory and bus interface entries collected from the Arcade Museum (KLOV) community thread |
+
+`LG.DAT.RAM` is a complete replacement library. `LG.DAT.KLOV` is a set of
+additional entries intended to be appended to your existing library, not to
+replace it. See the installation notes for each below.
 
 ---
 
@@ -43,35 +58,44 @@ pin count declared in its header.
 
 > **Back up your original library before doing anything else.**
 
-1. Close Max Loader.
-2. Navigate to the installation directory listed above.
-3. Rename the existing `LG.DAT` to `LG.DAT.Original`.
-4. Copy the library you want from this repository into that directory.
-5. Rename it to `LG.DAT`.
-6. Start Max Loader. The new devices appear in the device selection list.
+Close Max Loader before modifying `LG.DAT`. The file is read at startup, so
+changes do not take effect until the software is restarted.
 
-To switch libraries, close Max Loader, swap the files, and reopen. To restore
-factory behaviour, rename `LG.DAT.Original` back to `LG.DAT`.
+### Installing `LG.DAT.RAM`
+
+1. Navigate to the installation directory listed above.
+2. Rename the existing `LG.DAT` to `LG.DAT.Original`.
+3. Copy `LG.DAT.RAM` into that directory.
+4. Rename it to `LG.DAT`.
+5. Start Max Loader. The new devices appear in the device selection list.
+
+To restore factory behaviour, rename `LG.DAT.Original` back to `LG.DAT`.
+
+### Installing `LG.DAT.KLOV`
+
+These entries supplement the stock library rather than replacing it. Append the
+contents of `LG.DAT.KLOV` to the end of your existing `LG.DAT` using a text
+editor that preserves CRLF line endings. The combined file lands around 47 KB,
+comfortably inside the size limit described below.
+
+Renaming `LG.DAT.KLOV` to `LG.DAT` outright will work, but you will lose the
+entire stock 7400-series library in the process.
 
 ---
 
-## Files
-
-| File | Contents |
-| ---- | -------- |
-| `LG.DAT.RAM` | Static and bipolar RAM tests for the 82S09, 6116, and 93422 |
-| `LG.DAT.KLOV` | Logic device entries collected from the Arcade Museum (KLOV) community thread |
-
-Only one library can be active at a time, which is a consequence of the size
-limit described below.
+## Device coverage
 
 ### `LG.DAT.RAM`
 
 | Entry | Device | Package | Organization | Outputs | Vectors |
 | ----- | ------ | :-----: | ------------ | ------- | ------: |
 | `.82S09` | Signetics 82S09 / 82S19 | 28-pin DIP | 64 x 9 bipolar | Open collector, inverting | 519 |
-| `.6116`  | 6116 and compatibles    | 24-pin DIP | 2K x 8 static  | Three-state | 519 |
+| `.6116`  | 6116 and compatibles | 24-pin DIP | 2K x 8 static | Three-state | 519 |
 | `.93422` | AMD Am93422 and compatibles | 22-pin DIP | 256 x 4 bipolar | Three-state, noninverting | 1065 |
+
+**Validation status.** All three entries have been confirmed on hardware against
+both known-good and known-faulty devices. Good parts pass and faulty parts are
+correctly rejected.
 
 **Coverage.** Each entry opens with a settle preamble and a set of
 memory-independent chip-disable checks, so a device that is unpowered or
@@ -93,16 +117,63 @@ a separate read-only pass, which is what gives genuine address decoder coverage.
 
 ### `LG.DAT.KLOV`
 
-Logic device entries gathered from the Arcade Museum forum thread
-[Adding chips to Max Loader](https://forums.arcade-museum.com/threads/adding-chips-to-max-loader.276116).
-Credit for these belongs to the contributors of that thread.
+| Entry | Device | Pins | Vectors | Notes |
+| ----- | ------ | :--: | ------: | ----- |
+| `.8216`   | Intel 8216 bidirectional bus driver | 16 | 12 | |
+| `.29701`  | AMD Am27901, 16 x 4 bipolar RAM | 16 | 64 | Same as the 74189 but with **non-inverting** outputs. See naming note below. |
+| `.7489`   | 7489, 16 x 4 bipolar RAM | 16 | 64 | Inverting, open collector |
+| `.74189`  | 74189, 16 x 4 bipolar RAM | 16 | 64 | Inverting, three-state |
+| `.82S16`  | Signetics 82S16, 256 x 1 bipolar RAM | 16 | 1024 | |
+| `.25S09`  | AMD Am25S09 quad 2-input high-speed register | 16 | 4 | |
+| `.8212`   | Intel 8212 8-bit I/O port | 24 | 13 | |
+| `.8T95`   | Hex three-state buffer | 16 | 4 | |
+| `.8T96`   | Hex three-state inverting buffer | 16 | 4 | |
+| `.8T97`   | Hex three-state buffer | 16 | 11 | |
+| `.8T98`   | Hex three-state inverting buffer | 16 | 6 | |
+| `.8T28`   | Quad bus transceiver | 16 | 6 | |
+| `.8T38`   | Quad bus transceiver | 16 | 6 | |
+| `.26LS31` | Am26LS31 quad differential line driver | 16 | 5 | |
+| `.26LS33` | Am26LS33 quad differential line receiver | 16 | 5 | |
+| `.1489`   | 1489 quad line receiver | 14 | 2 | Ground on pin 7 |
+
+#### Equivalent parts
+
+Several of these entries cover more than one part number. Rather than
+duplicating vectors, either remember the equivalence or copy the block and
+rename it so the part appears under its own name in the device list.
+
+**16 x 4 bipolar RAM.** The `.7489` entry also tests the 74289, AMD Am27LS02,
+Intel P3101A, and 82S25. These are functionally identical for testing purposes.
+
+**Signetics 82S16.** The `.82S16` entry also tests the Fairchild 93321.
+
+**Motorola 68xx bus interface parts.** Useful if you work on 6800-based systems:
+
+| Signetics | Motorola |
+| --------- | -------- |
+| 8T28 | MC6889 |
+| 8T96 | MC6886 |
+| 8T97 | MC6887 |
+| 8T98 | MC6888 |
+
+#### Naming note on `.29701`
+
+The originating forum post describes this device as the **AM27901**, but the
+entry is named `.29701`. One of the two has transposed digits, and the source
+material does not resolve which. The vectors themselves are unambiguous: writing
+a `0` reads back `L` and writing a `1` reads back `H`, confirming non-inverting
+outputs as described. The entry name has been left as published. Verify the part
+number on your device before relying on it.
+
+For reference, the TTL part with the same organization and non-inverting outputs
+is the 74219.
 
 ---
 
 ## Technical notes
 
 Two constraints are worth knowing about before you write your own entries.
-Neither is documented by the vendor.
+Neither is documented by the vendor, and both cost real debugging time to find.
 
 ### Max Loader has a 64 KB library ceiling
 
@@ -115,7 +186,7 @@ Access violation at address 00526263 in module 'ml.exe'. Read of address 0000000
 
 The failure occurs at load time, not at test time, and the offending entry is
 not identified. If you see this dialog after editing the library, check the file
-size first. This is why the device families here are distributed as separate
+size first. This is why device families here are distributed as separate
 libraries rather than as one combined file.
 
 ### RAM entries require guarded writes
@@ -126,7 +197,7 @@ address bus changes state while `/WE` is asserted, the device writes to whatever
 intermediate addresses the bus passes through, silently corrupting locations
 that were never targeted.
 
-Every write in these entries is therefore a three-vector sequence:
+Every write in the `LG.DAT.RAM` entries is therefore a three-vector sequence:
 
 ```
 0000000001111G0XXXXXXXXX000V    address and data set, /WE high
@@ -141,6 +212,41 @@ entry, where the device may still be settling after power is applied.
 With this in place, a write-all-then-read-all structure is safe, and the
 readback pass provides address decoder coverage that a simple
 write-then-verify-immediately pattern cannot.
+
+The older `LG.DAT.KLOV` RAM entries take the alternative approach of writing and
+verifying each address immediately, which tolerates the glitch but cannot detect
+address aliasing. Both approaches are valid; they trade coverage against vector
+count.
+
+---
+
+## Validation
+
+All entries in this repository have been checked programmatically for
+structural correctness: every vector matches its declared pin count, uses only
+valid characters, and places `G` and `V` on consistent pins throughout its
+entry.
+
+Structural validity is not the same as functional correctness, so the
+`LG.DAT.RAM` entries have additionally been validated on hardware against both
+known-good and known-faulty devices.
+
+Testing against a failing device matters as much as testing against a working
+one. A vector set that is too permissive passes every part put in front of it,
+and a vector set containing an error fails every part regardless of condition.
+Neither fault is visible if you only ever test known-good silicon.
+
+The `LG.DAT.KLOV` entries are reproduced as published and have not been
+independently re-verified here.
+
+---
+
+## Credits
+
+The `LG.DAT.KLOV` entries were contributed by **channelmanic** in the Arcade
+Museum forum thread
+[Adding chips to Max Loader](https://forums.arcade-museum.com/threads/adding-chips-to-max-loader.276116),
+along with the accompanying part equivalence notes reproduced above.
 
 ---
 
