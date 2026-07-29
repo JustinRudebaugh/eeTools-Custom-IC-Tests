@@ -87,11 +87,11 @@ entire stock 7400-series library in the process.
 
 ### `LG.DAT.RAM`
 
-| Entry | Device | Package | Organization | Outputs | Vectors |
-| ----- | ------ | :-----: | ------------ | ------- | ------: |
-| `.82S09` | Signetics 82S09 / 82S19 | 28-pin DIP | 64 x 9 bipolar | Open collector, inverting | 519 |
-| `.6116`  | 6116 and compatibles | 24-pin DIP | 2K x 8 static | Three-state | 519 |
-| `.93422` | AMD Am93422 and compatibles | 22-pin DIP | 256 x 4 bipolar | Three-state, noninverting | 1065 |
+| Entry | Device | Package | Function | Vectors |
+| ----- | ------ | :-----: | -------- | ------: |
+| `.82S09` | Signetics 82S09 / 82S19 | 28-pin DIP | 64 x 9 bipolar RAM, inverting, open collector | 519 |
+| `.6116` | 6116 and compatibles | 24-pin DIP | 2K x 8 static RAM, three-state | 519 |
+| `.93422` | AMD Am93422 and compatibles | 22-pin DIP | 256 x 4 bipolar RAM, noninverting, three-state | 1065 |
 
 **Validation status.** All three entries have been confirmed on hardware against
 both known-good and known-faulty devices. Good parts pass and faulty parts are
@@ -117,24 +117,24 @@ a separate read-only pass, which is what gives genuine address decoder coverage.
 
 ### `LG.DAT.KLOV`
 
-| Entry | Device | Pins | Vectors | Notes |
-| ----- | ------ | :--: | ------: | ----- |
-| `.8216`   | Intel 8216 bidirectional bus driver | 16 | 12 | |
-| `.29701`  | AMD Am27901, 16 x 4 bipolar RAM | 16 | 64 | Same as the 74189 but with **non-inverting** outputs. See naming note below. |
-| `.7489`   | 7489, 16 x 4 bipolar RAM | 16 | 64 | Inverting, open collector |
-| `.74189`  | 74189, 16 x 4 bipolar RAM | 16 | 64 | Inverting, three-state |
-| `.82S16`  | Signetics 82S16, 256 x 1 bipolar RAM | 16 | 1024 | |
-| `.25S09`  | AMD Am25S09 quad 2-input high-speed register | 16 | 4 | |
-| `.8212`   | Intel 8212 8-bit I/O port | 24 | 13 | |
-| `.8T95`   | Hex three-state buffer | 16 | 4 | |
-| `.8T96`   | Hex three-state inverting buffer | 16 | 4 | |
-| `.8T97`   | Hex three-state buffer | 16 | 11 | |
-| `.8T98`   | Hex three-state inverting buffer | 16 | 6 | |
-| `.8T28`   | Quad bus transceiver | 16 | 6 | |
-| `.8T38`   | Quad bus transceiver | 16 | 6 | |
-| `.26LS31` | Am26LS31 quad differential line driver | 16 | 5 | |
-| `.26LS33` | Am26LS33 quad differential line receiver | 16 | 5 | |
-| `.1489`   | 1489 quad line receiver | 14 | 2 | Ground on pin 7 |
+| Entry | Device | Package | Function | Vectors |
+| ----- | ------ | :-----: | -------- | ------: |
+| `.8216` | Intel 8216 | 16-pin DIP | 4-bit bidirectional bus driver | 12 |
+| `.29701` | AMD Am27901 (see naming note) | 16-pin DIP | 16 x 4 bipolar RAM, noninverting | 64 |
+| `.7489` | 7489 | 16-pin DIP | 16 x 4 bipolar RAM, inverting, open collector | 64 |
+| `.74189` | 74189 | 16-pin DIP | 16 x 4 bipolar RAM, inverting, three-state | 64 |
+| `.82S16` | Signetics 82S16 | 16-pin DIP | 256 x 1 bipolar RAM | 1024 |
+| `.25S09` | AMD Am25S09 | 16-pin DIP | Quad 2-input high-speed register | 4 |
+| `.8212` | Intel 8212 | 24-pin DIP | 8-bit I/O port, three-state | 13 |
+| `.8T95` | 8T95 | 16-pin DIP | Hex buffer, noninverting, three-state | 4 |
+| `.8T96` | 8T96 | 16-pin DIP | Hex buffer, inverting, three-state | 4 |
+| `.8T97` | 8T97 | 16-pin DIP | Hex buffer, noninverting, three-state | 11 |
+| `.8T98` | 8T98 | 16-pin DIP | Hex buffer, inverting, three-state | 6 |
+| `.8T28` | 8T28 | 16-pin DIP | Quad bus transceiver, three-state | 6 |
+| `.8T38` | 8T38 | 16-pin DIP | Quad bus transceiver | 6 |
+| `.26LS31` | AMD Am26LS31 | 16-pin DIP | Quad differential line driver, three-state | 5 |
+| `.26LS33` | AMD Am26LS33 | 16-pin DIP | Quad differential line receiver, three-state | 5 |
+| `.1489` | 1489 | 14-pin DIP | Quad line receiver, ground on pin 7 | 2 |
 
 #### Equivalent parts
 
